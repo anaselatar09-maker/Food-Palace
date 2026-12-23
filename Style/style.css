@@ -404,3 +404,76 @@ footer {
   object-fit: cover;
   object-position: center;
 }
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#category ul {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#category ul li {
+  background-color: rgb(34, 123, 93);
+  color: white;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 15px;
+  box-shadow: 3px 6px 8px rgb(37, 119, 92);
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+#category ul li:hover {
+  background-color: rgb(136, 242, 207);
+  color: black;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  header#home h1 {
+    font-size: 28px;
+  }
+
+  #Ar3a {
+    gap: 8px 12px;
+    padding: 10px 5px;
+  }
+
+  #Ar3a button {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  #Working_time,
+  .cart-section,
+  #Spacial_Offers,
+  #Book_a_table {
+    width: 94%;
+  }
+
+  #Book_a_table input,
+  #Book_a_table select,
+  #main_drinks {
+    width: 90%;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .cart-product {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .total-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
