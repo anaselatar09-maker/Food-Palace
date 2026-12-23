@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Palace</title>
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+
+    <header id="home">
+        <h1>🍽️Food Palac</h1>
+        <p>
+            Welcom to our restaurant<strong> "🍽️Food Palac"</strong>.<br>
+            We serve <mark><i>fresh, delicious, and homemade</i></mark> food evrey day.
+        </p>
+    </header>
+
+    <nav>
+        <ul id="Ar3a">
+         <li><a href="#Home">Home</a></li>
+         <li><a href="#About">About</a></li>
+         <li><a href="#category">Category</a></li>
+         <li><a href="#Menu">Menu</a></li>
+         <li><a href="#Spacial_Offers">Spetial-Offers</a></li>
+         <li><a href="#Book_a_table">Book-a-table</a></li>
+         <li><a href="#Working_time">Working-time</a></li>
+         <li><a href="#contact">Contact</a></li>
+         <li><a href="#Buy now"><button>Buy now</button></a></li>
+        </ul>
+    </nav>
+
+    <main id="Home">
+        <section id="About">
+            <p>
+             <h2>About Us</h2><br>
+             Our restaurant was founded in <strong>2020</strong>.<br>Belleve that good food bring pepole together.<br>
+             Come and enjoy our <mark>special dishes</mark> with your family and friends!<br><br>
+             Our chef prepares every meal with fresh ingredients<br>
+             <i>Good food. Good mood.</i><br><br>
+             <h3>Our Restaurant</h3><br><br>
+             <img src="resturant photo/download.jpg" alt="this is our restaurant">
+            </p>
+            <h3>Opening Hours</h3>
+            <table border="1" id="Working_time">
+                <tr>
+                    <th>Day</th>
+                    <th>Opening time</th>
+                    <th>Closing time</th>
+                </tr>
+
+                <tr>
+                    <td>Sunday</td>
+                    <td>10:00 AM</td>
+                    <td>11:00 PM</td>
+                </tr>
+
+                <tr>
+                    <td>Monday</td>
+                    <td>10:00 AM</td>
+                    <td>11:00 PM</td>
+                </tr>
+
+                <tr>
+                    <td>Tuesday</td>
+                    <td>10:00 AM</td>
+                    <td>11:00 PM</td>
+                </tr>
+
+                <tr>
+                    <td>Wednesday</td>
+                    <td>10:00 AM</td>
+                    <td>12:00 PM</td>
+                </tr>
+
+                <tr>
+                    <td>Thursday</td>
+                    <td>2:00 PM</td>
+                    <td>1:00 AM</td>
+                </tr>    
+
+                <tr>
+                    <td>Friday</td>
+                    <td>2:00 PM</td>
+                    <td>2:00 AM</td>
+                </tr>    
+
+                <tr>
+                    <td>Saturday</td>
+                    <td>2:00 PM</td>
+                    <td>1:00 AM</td>
+                </tr>          
+
+                <tr>
+                    <td colspan="3">14 hours/day</td>
+                </tr>
+
+            </table>
+        <section id="category">
+
+            <h2>Categories</h2>
+
+            <ul>
+                <li onclick="filterMenu('All')">All</li>
+                <li onclick="filterMenu('Burgers')">Burgers</li>
+                <li onclick="filterMenu('Pizza')">Pizza</li>
+                <li onclick="filterMenu('Pasta')">Pasta</li>
+                <li onclick="filterMenu('Sandwiches')">Sandwiches</li>
+                <li onclick="filterMenu('Drinks')">Driknks</li>
+                <li onclick="filterMenu('Desserts')">Desserts</li>
+                <li onclick="filterMenu('MiddleEasternFood')">Middle-Eastern-Food</li>
+            </ul>
+
+        </section>
+            <h3>How To Order</h3>
+            <ol>
+                <li>Choose your meal</li>
+                <li>Press add to card</li>
+                <li>Peess send order</li>
+            </ol>
+        </section>
+
+        <section id="Menu">
+
+    <h2>Our Menu</h2>
+
+    <div id="menu-box">
+            <div class="card">
+        <div class="upper">
+            <img src="" alt="" width="200px">
+            <span class="icon">❤️</span>
+        </div>
+        <h4></h4>
+        <p></p>
+        <div class="lower">
+            <span class="price"></span>
+            <button onclick="">Add To Cart</button>
+        </div>
+    </div>
+    </div>
+
+  </section>
+
+  <section class="cart-section">
+
+    <h2>Shopping Cart</h2>
+
+    <p class="delivery-time"> Estimated delivery: <strong>30 to 40 minutes</strong></p>
+
+    <div id="cart-box"></div>
+
+    <div class="total-box">
+
+        <h3>Total:</h3>
+
+        <span id="total">0 EGP</span>
+
+        <button onclick="sendOrder()" class="btn">Place Order</button>
+
+    </div>
+
+  </section>
+
+        <section id="Spacial_Offers">
+            <h3>Spacial-Offers</h3><br><br><br>
+            <p>
+                Try our <strong>Special Family Meal</strong><br>
+                2 Pizza, 2 Burgers, 2 French Fries, 2 Drinks 
+            </p>
+            <div>600 L.E.</div>
+            <button>Add To Cart</button>
+        </section>
+
+        <section id="Book_a_table">
+            <label for="name">Your Name</label>
+            <input type="text" placeholder="Enter Your Name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="e.g anaselatar09@gmail.com">
+
+            <label for="date">Date</label>
+            <input type="date" id="date">
+
+            <label for="time">Time</label>
+            <input type="time" id="time">
+
+            <label for="number">Numebr of Guests</label>
+            <input type="number" id="number" min="2" max="20">
+
+            <label for="main_drinks">Choose Your Favorite Drinks</label>
+            <select id="main_drinks">
+                <option>Caramel Iced Coffee</option>
+                <option>Iced Coffee Recipe</option>
+                <option>Ice Caramel Latte</option>
+                <option>Mango Milkshake</option>
+                <option>Milk Coconut Mango</option>
+                <option>Milk Mango Smoothy</option>
+                <option>Strawberry Cheesecake Smoothie</option>
+                <option>Strawberry Milkshake</option>
+                <option>Strawberry Smoothie</option>
+                <button type="submit">submit</button>
+            </select>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p><b>Adress: </b> 123 ST. Hammad, Cairo, Egypt </p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1728.0224709008196!2d31.138560954374423!3d29.978138397590183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14584588648eb0d7%3A0x22f71caa4c28afac!2zWDRIUCs0WEPYjCDYp9mE2YfYsdmF2Iwg2YbYstmE2Kkg2KfZhNiz2YXYp9mG2Iwg2KfZhNmH2LHZhdiMINmF2K3Yp9mB2LjYqSDYp9mE2KzZitiy2KkgMzUxMjIwMQ!5e0!3m2!1sar!2seg!4v1791745093596!5m2!1sar!2seg" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
+
+        <footer>
+           <p>Food Palac &copy;2026</p>
+        </footer>
+    </main>
+    <script src="JavaScript/script.JS"></script>
+</body>
+</html>
