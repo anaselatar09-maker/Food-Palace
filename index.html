@@ -27,7 +27,7 @@
          <li><a href="#Book_a_table">Book-a-table</a></li>
          <li><a href="#Working_time">Working-time</a></li>
          <li><a href="#contact">Contact</a></li>
-         <li><a href="#Buy now"><button>Buy now</button></a></li>
+         <li><button onclick="goToCheckout()">Buy now</button></li>
         </ul>
     </nav>
 
@@ -156,7 +156,7 @@
 
         <span id="total">0 EGP</span>
 
-        <button onclick="sendOrder()" class="btn">Place Order</button>
+        <button onclick="placeDirectOrder()" class="btn">Place Order</button>
 
     </div>
 
@@ -213,6 +213,15 @@
            <p>Food Palac &copy;2026</p>
         </footer>
     </main>
+    <div id="custom-alert-overlay" class="alert-overlay">
+       <div class="alert-box">
+          <div id="alert-icon" class="alert-icon">🍽️</div>
+          <h3 id="alert-title">Food Palace</h3>
+          <p id="alert-message"></p>
+          <button id="alert-ok-btn" class="alert-btn">OK</button>
+        </div>
+    </div>
+
     <script src="JavaScript/script.JS"></script>
 </body>
 </html>

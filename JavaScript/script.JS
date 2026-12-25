@@ -1,3 +1,36 @@
+// ====================== Custom Center Alert ====================== //
+function showCustomAlert(message, title = "Food Palace", icon = "🍽️", redirectUrl = null) {
+    let overlay = document.getElementById("custom-alert-overlay");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "custom-alert-overlay";
+        overlay.className = "alert-overlay";
+        overlay.innerHTML = `
+            <div class="alert-box">
+                <div id="alert-icon" class="alert-icon"></div>
+                <h3 id="alert-title"></h3>
+                <p id="alert-message"></p>
+                <button id="alert-ok-btn" class="alert-btn">OK</button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    document.getElementById("alert-title").textContent = title;
+    document.getElementById("alert-message").textContent = message;
+    document.getElementById("alert-icon").textContent = icon;
+    overlay.classList.add("show");
+
+    document.getElementById("alert-ok-btn").onclick = function() {
+        overlay.classList.remove("show");
+        if (redirectUrl) {
+            window.location.href = redirectUrl;
+        }
+    };
+}
+
+// ====================== Menu Data & Display ====================== //
 const box = document.getElementById("menu-box");
 
 let menu = [
@@ -37,17 +70,16 @@ let menu = [
     {name: "Spaghetti Marinara", price: 120, amuont: "Spaghetti Marinara", img: "pasta/Spaghetti Marinara.jpg", category: "Pasta"},
     {name: "BBQ Chicken Pizza", price: 120, amuont: "", img: "pizza/BBQ Chicken Pizza.jpg", category: "Pizza"},       
     {name: "Margherita Pizza", price: 140, amuont: "Mozzarella & Tomato Sauce", img: "pizza/Margherita Pizza.jpg", category: "Pizza"},      
-    {name: "Meat Lovers  Supreme Pizza with Arugula", price: 160, amuont: "Meat Lovers  Supreme Pizza with Arugula", img: "pizza/Meat Lovers  Supreme Pizza with Arugula.jpg", category: "Pizza"},       
+    {name: "Meat Lovers Supreme Pizza with Arugula", price: 160, amuont: "Meat Lovers Supreme Pizza with Arugula", img: "pizza/Meat Lovers  Supreme Pizza with Arugula.jpg", category: "Pizza"},       
     {name: "Mix Cheese Pizza", price: 130, amuont: "Mix Cheese Pizza", img: "pizza/Mix Cheese Pizza.webp", category: "Pizza"},       
     {name: "Neapolitan Margherita Pizza", price: 110, amuont: "Neapolitan Margherita Pizza", img: "pizza/Neapolitan Margherita Pizza.jpg", category: "Pizza"},       
-    {name: "Pepperoni Pizza.jpg", price: 150, amuont: "Pepperoni Pizza.jpg", img: "pizza/Pepperoni Pizza.jpg", category: "Pizza"},       
+    {name: "Pepperoni Pizza", price: 150, amuont: "Pepperoni Pizza", img: "pizza/Pepperoni Pizza.jpg", category: "Pizza"}       
 ];
 
-let cart = [];
-
-box.innerHTML = "";
+let cart = JSON.parse(sessionStorage.getItem('checkoutCart')) || [];
 
 function displayMenu(items) {
+    if (!box) return;
     box.innerHTML = "";
 
     items.forEach(function(meal) {
@@ -63,7 +95,7 @@ function displayMenu(items) {
             <h4>${meal.name}</h4>
             <p>${meal.amuont}</p>
             <div class="lower">
-                <span class="price">${meal.price} L.E.</span>
+                <span class="price">${meal.price} EGP</span>
                 <button onclick="addToCart(${originalIndex})">Add To Cart</button>
             </div>
            </div>
@@ -71,9 +103,11 @@ function displayMenu(items) {
     });
 }
 
+// ====================== Cart & Order Functions ====================== //
 function showCart() {
     const cartBox = document.getElementById("cart-box");
     const total = document.getElementById("total");
+    if (!cartBox || !total) return;
 
     cartBox.innerHTML = "";
     let sum = 0;
@@ -99,14 +133,13 @@ function showCart() {
                     <span>${meal.qty}</span>
                     <button onclick="changeQty(${i}, 1)">+</button>
                 </div>
-                <button class="remove-btn" onclick="removeItem(${i})">
-                    Remove
-                </button>
+                <button class="remove-btn" onclick="removeItem(${i})">Remove</button>
             </div>
         `;
     });
 
     total.innerHTML = sum + " EGP";
+    sessionStorage.setItem('checkoutCart', JSON.stringify(cart));
 }
 
 function addToCart(i) {
@@ -115,7 +148,7 @@ function addToCart(i) {
     });
 
     if (found) {
-        found.qty = found.qty + 1;
+        found.qty += 1;
     } else {
         cart.push({
             name: menu[i].name,
@@ -128,8 +161,25 @@ function addToCart(i) {
     showCart();
 }
 
+function addOfferToCart() {
+    const found = cart.find(meal => meal.name === "Special Family Meal");
+    if (found) {
+        found.qty += 1;
+    } else {
+        cart.push({
+            name: "Special Family Meal",
+            amuont: "2 Pizza, 2 Burgers, 2 Fries, 2 Drinks",
+            price: 600,
+            img: "resturant photo/download.jpg",
+            qty: 1
+        });
+    }
+    showCart();
+    showCustomAlert("Special Family Meal added to your cart!", "Added to Cart", "🎉");
+}
+
 function changeQty(i, change) {
-    cart[i].qty = cart[i].qty + change;
+    cart[i].qty += change;
     if (cart[i].qty < 1) {
         cart.splice(i, 1);
     }
@@ -141,32 +191,290 @@ function removeItem(i) {
     showCart();
 }
 
-//===================================================//
-//Filter Categories.
 function filterMenu(category) {
     if (category === "All") {
-        displayMenu(menu)
+        displayMenu(menu);
     } else {
-        let filteredMenu = menu.filter(function(meal) {
-            return meal.category === category
-        })
-        displayMenu(filteredMenu)
+        let filteredMenu = menu.filter(meal => meal.category === category);
+        displayMenu(filteredMenu);
     }
 }
 
-function sendOrder(){
+function goToCheckout() {
     if (cart.length === 0) {
-        alert("Please add a meal first!!!");
+        showCustomAlert("Please add a meal first!", "Empty Cart", "🛒");
         return;
     }
-    document.getElementById("success").style.display = "flex";
+    sessionStorage.setItem('checkoutCart', JSON.stringify(cart));
+    window.location.href = 'index1.html';
+}
+
+function sendOrder() {
+    goToCheckout();
+}
+
+function placeDirectOrder() {
+    if (cart.length === 0) {
+        showCustomAlert("Please add a meal first!", "Empty Cart", "🛒");
+        return;
+    }
+    showCustomAlert("Thank you! Your order has been placed successfully!", "Order Confirmed", "✅");
     cart = [];
+    sessionStorage.removeItem('checkoutCart');
     showCart();
 }
 
-function closePopup() {
-    document.getElementById("success").style.display = "none";
+if (box) {
+    showCart();
+    displayMenu(menu);
 }
 
-showCart();
-displayMenu(menu);
+// ====================== Visa Cards System ====================== //
+function getCards() {
+    let cards = JSON.parse(localStorage.getItem('foodPalaceCards'));
+    if (!cards) {
+        cards = [
+            { id: 1, name: "Visa Gold", theme: "gold", number: "1111 2222 3333 4444", balance: 50000, spent: 0, transactions: [] },
+            { id: 2, name: "Visa Platinum", theme: "platinum", number: "5555 6666 7777 8888", balance: 100000, spent: 0, transactions: [] },
+            { id: 3, name: "Visa Black", theme: "black", number: "9999 0000 1111 2222", balance: 200000, spent: 0, transactions: [] }
+        ];
+        localStorage.setItem('foodPalaceCards', JSON.stringify(cards));
+    }
+    return cards;
+}
+
+function saveCards(cards) {
+    localStorage.setItem('foodPalaceCards', JSON.stringify(cards));
+}
+
+// ====================== Payment Page (index1.html) ====================== //
+const paymentAmountElement = document.getElementById('proceding-payment-amount');
+const paymentFormElement = document.getElementById('proceding-payment-form');
+
+if (paymentAmountElement && paymentFormElement) {
+    const checkoutCart = JSON.parse(sessionStorage.getItem('checkoutCart')) || [];
+    let totalCost = 0;
+
+    checkoutCart.forEach(item => totalCost += (item.price * item.qty));
+    paymentAmountElement.textContent = `${totalCost.toFixed(2)} EGP`;
+
+    paymentFormElement.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (checkoutCart.length === 0) {
+            showCustomAlert("Your cart is empty! Please add meals first.", "Empty Cart", "🛒", "index.html");
+            return;
+        }
+
+        const enteredCardClean = document.getElementById('card_number').value.replace(/\s+/g, '');
+        let cards = getCards();
+        const selectedCard = cards.find(c => c.number.replace(/\s+/g, '') === enteredCardClean);
+
+        if (!selectedCard) {
+            showCustomAlert(
+                "Invalid Card Number! Valid cards:\n• 1111 2222 3333 4444\n• 5555 6666 7777 8888\n• 9999 0000 1111 2222",
+                "Card Not Found",
+                "❌"
+            );
+            return;
+        }
+
+        if (selectedCard.balance < totalCost) {
+            showCustomAlert(
+                `Insufficient funds on ${selectedCard.name}!\nCurrent Balance: ${selectedCard.balance.toLocaleString()} EGP`,
+                "Payment Declined",
+                "⚠️"
+            );
+            return;
+        }
+
+        selectedCard.balance -= totalCost;
+        selectedCard.spent += totalCost;
+
+        const itemsSummary = checkoutCart.map(item => `${item.qty}x ${item.name}`).join(", ");
+        const orderId = "#FP" + Math.floor(100000 + Math.random() * 900000);
+
+        selectedCard.transactions.unshift({
+            orderId: orderId,
+            place: "Food Palace Restaurant",
+            items: itemsSummary,
+            amount: totalCost,
+            date: new Date().toLocaleString()
+        });
+
+        saveCards(cards);
+        sessionStorage.removeItem('checkoutCart');
+
+        showCustomAlert(
+            `Deducted ${totalCost.toFixed(2)} EGP from ${selectedCard.name}\nOrder ID: ${orderId}\nRemaining Balance: ${selectedCard.balance.toLocaleString()} EGP`,
+            "Payment Successful!",
+            "✅",
+            "index.html"
+        );
+    });
+}
+
+// ====================== My Cards Page (cards.html) ====================== //
+const cardsGrid = document.getElementById('cards-grid');
+
+if (cardsGrid) {
+    function renderCards() {
+        const cards = getCards();
+        cardsGrid.innerHTML = "";
+        cards.forEach(card => {
+            cardsGrid.innerHTML += `
+                <div class="bank-card ${card.theme}" onclick="showCardDetails(${card.id}, this)">
+                    <div class="card-type">
+                        <span>${card.name}</span>
+                        <span>VISA 💳</span>
+                    </div>
+                    <div class="card-num-display">${card.number}</div>
+                    <div class="card-balance-label">Available Balance</div>
+                    <div class="card-balance-val">${card.balance.toLocaleString()} EGP</div>
+                </div>
+            `;
+        });
+    }
+
+    window.showCardDetails = function(cardId, cardElement) {
+        document.querySelectorAll('.bank-card').forEach(el => el.classList.remove('active'));
+        if (cardElement) cardElement.classList.add('active');
+
+        const cards = getCards();
+        const card = cards.find(c => c.id === cardId);
+        if (!card) return;
+
+        const panel = document.getElementById('card-details-panel');
+        panel.style.display = 'block';
+
+        document.getElementById('detail-card-title').textContent = `${card.name} (${card.number})`;
+        document.getElementById('detail-balance').textContent = `${card.balance.toLocaleString()} EGP`;
+        document.getElementById('detail-spent').textContent = `${card.spent.toLocaleString()} EGP`;
+
+        const txList = document.getElementById('transactions-list');
+        txList.innerHTML = "";
+
+        if (card.transactions.length === 0) {
+            txList.innerHTML = `<p style="text-align:center; padding: 15px; color:#555;">No transactions made with this card yet.</p>`;
+        } else {
+            card.transactions.forEach(tx => {
+                txList.innerHTML += `
+                    <div class="tx-item">
+                        <div class="tx-info">
+                            <h4>📍 Place: ${tx.place} — <small>${tx.orderId}</small></h4>
+                            <p>🍽️ <strong>Items Purchased:</strong> ${tx.items}</p>
+                            <p>🕒 <strong>Date & Time:</strong> ${tx.date}</p>
+                        </div>
+                        <div class="tx-amount">- ${tx.amount.toLocaleString()} EGP</div>
+                    </div>
+                `;
+            });
+        }
+
+        panel.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    renderCards();
+}
+
+// ====================== Secret Access to My Cards (PIN: 1236) ====================== //
+const SECRETPIN = "1236";
+
+function openSecretCards() {
+    const enteredPin = prompt("🔒 Enter Secret PIN to access My Cards:");
+    if (enteredPin === SECRETPIN) {
+        window.location.href = "cards.html";
+    } else if (enteredPin !== null) {
+        showCustomAlert("Wrong PIN! Access Denied.", "Security Alert", "🚫");
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === "M" || e.key === "m")) {
+        e.preventDefault();
+        openSecretCards();
+    }
+});
+
+const headerTitle = document.querySelector("header#home h1");
+if (headerTitle) {
+    let clickCount = 0;
+    let clickTimer = null;
+
+    headerTitle.addEventListener("click", function() {
+        clickCount++;
+        clearTimeout(clickTimer);
+        if (clickCount === 3) {
+            clickCount = 0;
+            openSecretCards();
+        } else {
+            clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+        }
+    });
+}
+
+function secretResetCards() {
+    const enteredPin = prompt("🔒 Enter Secret PIN to RESET all cards:");
+    if (enteredPin === SECRETPIN) {
+        localStorage.removeItem("foodPalaceCards");
+        showCustomAlert(
+            "All cards have been restored to 50,000 EGP, 100,000 EGP, and 200,000 EGP!",
+            "Cards Reset",
+            "🔄",
+            "cards.html"
+        );
+    } else if (enteredPin !== null) {
+        showCustomAlert("Wrong PIN! Reset Denied.", "Security Alert", "🚫");
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === "M" || e.key === "m")) {
+        e.preventDefault();
+        openSecretCards();
+    }
+    if (e.ctrlKey && e.shiftKey && (e.key === "R" || e.key === "r")) {
+        e.preventDefault();
+        secretResetCards();
+    }
+});
+
+let clickCount = 0;
+let clickTimer = null;
+
+document.addEventListener("click", function(e) {
+    if (e.target.closest("header#home h1")) {
+        clickCount++;
+        clearTimeout(clickTimer);
+        if (clickCount === 3) {
+            clickCount = 0;
+            if (document.getElementById("cards-grid")) {
+                secretResetCards();
+            } else {
+                openSecretCards();
+            }
+        } else {
+            clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+        }
+    }
+});
+
+if (headerTitle) {
+    let clickCount = 0;
+    let clickTimer = null;
+
+    headerTitle.addEventListener("click", function() {
+        clickCount++;
+        clearTimeout(clickTimer);
+        if (clickCount === 3) {
+            clickCount = 0;
+            if (document.getElementById("cards-grid")) {
+                secretResetCards();
+            } else {
+                openSecretCards();
+            }
+        } else {
+            clickTimer = setTimeout(() => { clickCount = 0; }, 800);
+        }
+    });
+}

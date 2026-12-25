@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cards - Food Palace</title>
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+    
+    <header id="home">
+        <h1>💳 My Bank Cards</h1>
+        <p>Click on any card to view balance and transaction history</p>
+    </header>
+
+    <section class="cards-page-section">
+
+        <div id="cards-grid" class="cards-grid"></div>
+
+        <div id="card-details-panel" class="card-details-panel" style="display: none;">
+            <h2 id="detail-card-title">Card Details</h2>
+            
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span>Available Balance</span>
+                    <h3 id="detail-balance">0 EGP</h3>
+                </div>
+                <div class="stat-box spent">
+                    <span>Total Spent</span>
+                    <h3 id="detail-spent">0 EGP</h3>
+                </div>
+            </div>
+
+            <h3>Transaction History</h3>
+            <div id="transactions-list" class="transactions-list"></div>
+        </div>
+
+        <a href="index.html" class="back-link" style="margin-top: 30px; font-size: 18px;">← Return to Food Palace</a>
+    </section>
+
+    <script src="JavaScript/script.JS"></script>
+</body>
+</html>
